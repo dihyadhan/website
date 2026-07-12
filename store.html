@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title> ABOUT DIMA JEWELRY</title>
+     <link rel="stylesheet" href="style.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+ <div id="topBar">
+    <div id="menuBtn">☰</div>
+    <div><b>makharam</b></div>
+    <div id="accountIcon" >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#2D5F3F" viewBox="0 0 24 24 ">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8V22h19.2v-2.8c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+        <div id="loginPopup">
+            <form>
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username"><br><br>
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password"><br><br>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="sideMenu">
+    <p id="closeMenu">✖ </p>
+    <a href="index.html">Home</a>
+    <a href="h.html">About makharam</a>
+    <a href="store.html">store</a>
+    <a href="stones.html">Gemstones</a>
+
+</div>   
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<section class="products">
+
+  <div class="product-card" onclick="openProduct(this) " style="font-family: 'Cairo';">
+
+  <img src="amaris.jpg" >
+  <h3>Amaris-عقد الاكوامارين-</h3>
+  <p class="price">3,666,000 LYD</p>
+  <button style="font-family: 'cairo';"> أضف الى السلة</button>
+
+</div>
+
+  <div class="product-card" onclick="openProduct(this)"style="font-family: 'Cairo';">
+    <img src="arora.jpg">
+    <h3>Arora-عقد ارورا-</h3>
+    <p class="price">2,300,000 LYD</p>
+    <button style="font-family: 'cairo';"> أضف الى السلة</button>
+  </div>
+
+  <div class="product-card" onclick="openProduct(this)"style="font-family: 'Cairo';">
+    <img src="flower.jpg">
+    <h3>Flowers-عقد الدهب الابيض و الالماس </h3>
+    <p class="price">780,000LYD</p>
+    <button style="font-family: 'cairo';"> أضف الى السلة</button>
+  </div>
+
+  <div class="product-card" onclick="openProduct(this)"style="font-family: 'Cairo';">
+    <img src="Florence.jpg">
+    <h3>Florence-عقد الالماس الوردي-</h3>
+    <p class="price">1,500,000 LYD</p>
+    <button style="font-family: 'cairo';"> أضف الى السلة</button>
+  </div>
+
+  <div class="product-card" onclick="openProduct(this)" style="font-family: 'Cairo';">
+    <img src="one.jpg">
+    <h3>Turquoise-عقد التركواز الطبيعي-</h3>
+    <p class="price">200,000LYD</p>
+    <button style="font-family: 'cairo';"> أضف الى السلة</button>
+  </div>
+
+  <div class="product-card" onclick="openProduct(this)" style="font-family: 'cairo';">
+    <img src="purl.jpg">
+    <h3> Purly-عقد الؤلؤ و الذهب-</h3>
+    <p class="price">60,000 LYD</p>
+    <button style="font-family: 'cairo';"> أضف الى السلة</button>
+  </div>
+
+  
+
+</section>
+
+<p></p>
+<br>
+<br>
+<br>
+<hr style="border:none;height:1px; background-color:#2D5F3F; margin:15px 0;">
+
+<footer >
+  <p style="font-size:16px;">مخرّم-تأسست سنة 1990,حاملةّ ارثّا عريقّا و عقودا من الخبرة و الاتقان.</p>
+  <p ><a href="mailto:makharam@gmail.com" style="font-size:16px;">Email: makharam@gmail.com</a></p>
+  <p style="font-size:16px;">مخرّم.كل الحقوق محفوظة&copy;</p>
+  <p style="font-size:16px;">صمم بواسطة : سلطانة دهان</p>
+</footer>
+
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const sideMenu = document.getElementById("sideMenu");
+  const closeMenu = document.getElementById("closeMenu");
+  const topBar = document.getElementById("topBar");
+
+  menuBtn.addEventListener("click", () => {
+    sideMenu.style.left = "0";      
+    sideMenu.style.zIndex = "3000";
+  });
+
+  closeMenu.addEventListener("click", () => {
+    sideMenu.style.left = "-250px";
+    sideMenu.style.zIndex = "1500";
+  });
+</script>
+<script>
+const accountIcon = document.getElementById("accountIcon");
+const loginPopup = document.getElementById("loginPopup");
+
+accountIcon.addEventListener("click", (e) => {
+    e.stopPropagation();
+    loginPopup.style.display = loginPopup.style.display === "block" ? "none" : "block";
+});
+
+document.addEventListener("click", () => {
+    loginPopup.style.display = "none";
+});
+</script>
+<!--  تابع منيو -->
+<script>
+
+document.getElementById("menuBtn").onclick = function(){
+    document.getElementById("sideMenu").classList.add("open");
+}
+
+document.getElementById("closeMenu").onclick = function(){
+    document.getElementById("sideMenu").classList.remove("open");
+}
+</script>
+</body>
+</html>
